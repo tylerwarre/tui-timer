@@ -15,14 +15,13 @@ bool ascii_render_time(double t, WINDOW *w) {
         return false;
     }
     // TODO: print error message to error panel
-    // Six "8" characters with two ":" and padding represents the worst case
-    else if (max_x < ((ASCII_WIDTH_EIGHT*6)+(ASCII_WIDTH_COLON*2)+(ASCII_PADDING*7))) {
+    else if (max_x < ((ASCII_WIDTH*6)+(ASCII_WIDTH_COLON*2)+(ASCII_PADDING*7))) {
         return false;
     }
 
     // TODO: print error message to error panel
     // Sanity check best (smallest feasable) case scenario
-    if ((width = render_size(t, w)) < (ASCII_PADDING + (ASCII_WIDTH_ONE*6) + (ASCII_WIDTH_COLON*2))) {
+    if ((width = render_size(t, w)) < (ASCII_PADDING + (ASCII_WIDTH*6) + (ASCII_WIDTH_COLON*2))) {
         return false;
     }
 
@@ -59,34 +58,34 @@ static int render_size(double t, WINDOW *w) {
 
             switch (digit) {
                 case 0:
-                    width += ASCII_WIDTH_ZERO;
+                    width += ASCII_WIDTH;
                     break;
                 case 1:
-                    width += ASCII_WIDTH_ONE;
+                    width += ASCII_WIDTH;
                     break;
                 case 2:
-                    width += ASCII_WIDTH_TWO;
+                    width += ASCII_WIDTH;
                     break;
                 case 3:
-                    width += ASCII_WIDTH_THREE;
+                    width += ASCII_WIDTH;
                     break;
                 case 4:
-                    width += ASCII_WIDTH_FOUR;
+                    width += ASCII_WIDTH;
                     break;
                 case 5:
-                    width += ASCII_WIDTH_FIVE;
+                    width += ASCII_WIDTH;
                     break;
                 case 6:
-                    width += ASCII_WIDTH_SIX;
+                    width += ASCII_WIDTH;
                     break;
                 case 7:
-                    width += ASCII_WIDTH_SEVEN;
+                    width += ASCII_WIDTH;
                     break;
                 case 8:
-                    width += ASCII_WIDTH_EIGHT;
+                    width += ASCII_WIDTH;
                     break;
                 case 9:
-                    width += ASCII_WIDTH_NINE;
+                    width += ASCII_WIDTH;
                     break;
             }
             segment -= digit*pow(10,d);
@@ -158,20 +157,20 @@ static bool print_one(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_ONE) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
-    mvwprintw(w, y + 0, *x, " d888");
-    mvwprintw(w, y + 1, *x, "d8888");
-    mvwprintw(w, y + 2, *x, "  888");
-    mvwprintw(w, y + 3, *x, "  888");
-    mvwprintw(w, y + 4, *x, "  888");
-    mvwprintw(w, y + 5, *x, "  888");
-    mvwprintw(w, y + 6, *x, "  888");
-    mvwprintw(w, y + 7, *x, "8888888");
+    mvwprintw(w, y + 0, *x, "  d8888   ");
+    mvwprintw(w, y + 1, *x, " d88888   ");
+    mvwprintw(w, y + 2, *x, "d888888   ");
+    mvwprintw(w, y + 3, *x, "   8888   ");
+    mvwprintw(w, y + 4, *x, "   8888   ");
+    mvwprintw(w, y + 5, *x, "   8888   ");
+    mvwprintw(w, y + 6, *x, "   8888   ");
+    mvwprintw(w, y + 7, *x, "8888888888");
 
-    *x += ASCII_WIDTH_ONE;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -180,7 +179,7 @@ static bool print_two(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_TWO) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -193,7 +192,7 @@ static bool print_two(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "888\"     ");
     mvwprintw(w, y + 7, *x, "888888888 ");
 
-    *x += ASCII_WIDTH_TWO;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -202,7 +201,7 @@ static bool print_three(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_THREE) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -215,7 +214,7 @@ static bool print_three(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "Y88b  d88P" );
     mvwprintw(w, y + 7, *x, " \"Y8888P\"");
 
-    *x += ASCII_WIDTH_THREE;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -224,7 +223,7 @@ static bool print_four(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_FOUR) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -237,7 +236,7 @@ static bool print_four(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "      888 ");
     mvwprintw(w, y + 7, *x, "      888 ");
 
-    *x += ASCII_WIDTH_FOUR;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -246,7 +245,7 @@ static bool print_five(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_FIVE) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -259,7 +258,7 @@ static bool print_five(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "Y88b  d88P" );
     mvwprintw(w, y + 7, *x, " \"Y8888P\"");
 
-    *x += ASCII_WIDTH_FIVE;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -268,7 +267,7 @@ static bool print_six(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_SIX) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -281,7 +280,7 @@ static bool print_six(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "Y88b  d88P" );
     mvwprintw(w, y + 7, *x, " \"Y8888P\"");
 
-    *x += ASCII_WIDTH_SIX;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -290,7 +289,7 @@ static bool print_seven(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_SEVEN) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -303,7 +302,7 @@ static bool print_seven(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, " d88P     ");
     mvwprintw(w, y + 7, *x, "d88P      ");
 
-    *x += ASCII_WIDTH_SEVEN;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -312,7 +311,7 @@ static bool print_eight(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_EIGHT) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -325,7 +324,7 @@ static bool print_eight(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "Y88b  d88P"  );
     mvwprintw(w, y + 7, *x, " \"Y8888P\"" );
 
-    *x += ASCII_WIDTH_EIGHT;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -334,7 +333,7 @@ static bool print_nine(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_NINE) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -347,7 +346,7 @@ static bool print_nine(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "Y88b  d88P" );
     mvwprintw(w, y + 7, *x, " \"Y8888P\"");
 
-    *x += ASCII_WIDTH_NINE;
+    *x += ASCII_WIDTH;
 
     return true;
 }
@@ -356,7 +355,7 @@ static bool print_zero(WINDOW *w, int y, int *x) {
     int max_x, max_y;
 
     getmaxyx(w, max_y, max_x);
-    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH_ZERO) {
+    if (max_y < ASCII_HEIGHT || (max_x-*x) < ASCII_WIDTH) {
         return false;
     }
 
@@ -369,7 +368,7 @@ static bool print_zero(WINDOW *w, int y, int *x) {
     mvwprintw(w, y + 6, *x, "Y88b  d88P" );
     mvwprintw(w, y + 7, *x, " \"Y8888P\"");
 
-    *x += ASCII_WIDTH_ZERO;
+    *x += ASCII_WIDTH;
 
     return true;
 }
