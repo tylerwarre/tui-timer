@@ -15,7 +15,7 @@ int main() {
     int x, y;
     getmaxyx(stdscr, y, x);
     WINDOW *win1 = newwin(0, 0, 0, 0);
-    WINDOW *win_clock = newwin(8, 20, (y/2)-(8/2), (x/2)-(20/2));
+    WINDOW *win_clock = newwin(10, 100, (y/2)-(8/2), (x/2)-(100/2));
     keypad(win1, TRUE);
 
     wborder(win1, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -45,7 +45,7 @@ int main() {
         }
         else if(c == 'r') {
             wclear(win_clock);
-            print_colon(win_clock,0,0);
+            ascii_render_time(5565, win_clock, 1, 1);
         }
     }
 
