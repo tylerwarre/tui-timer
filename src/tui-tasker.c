@@ -23,11 +23,9 @@ int main() {
     keypad(win1, TRUE);
 
     wborder(win1, 0, 0, 0, 0, 0, 0, 0, 0);
-    wborder(win_clock, 0, 0, 0, 0, 0, 0, 0, 0);
-    mvwprintw(win1,1,1, "Hello World");
     wrefresh(win1);
     wrefresh(win_clock);
-    clock_timer_init(30);
+    clock_timer_init(3600);
 
     char c;
     while (1) {
@@ -38,7 +36,6 @@ int main() {
 
             wclear(win1);
             wborder(win1, 0, 0, 0, 0, 0, 0, 0, 0);
-            mvwprintw(win1, 1,1, "Windows rezied!");
             wrefresh(win1);
         }
 
@@ -52,11 +49,21 @@ int main() {
         ascii_render_time(time, win_clock);
         if (time == 0) {
             beep();
+            def_prog_mode();
+            endwin();
+            system("vim C:\\Users\\M83393\\tasking");
+            reset_prog_mode();
+            refresh();
+            touchwin(win1);
+            wrefresh(win1);
+            touchwin(win_clock);
+            wrefresh(win_clock);
             clock_timer_init(120);
         }
         Sleep(205);
     }
 
+    delwin(win_clock);
     delwin(win1);
     endwin();
 

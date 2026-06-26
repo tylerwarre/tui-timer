@@ -26,7 +26,7 @@ bool ascii_render_time(double t, WINDOW *w) {
         return false;
     }
 
-    loc = util_calc_center_origin(w, width, max_y, true);
+    loc = util_calc_center_origin(w, width, max_y, false);
 
     // TODO: print error message to error panel
     if (loc.x == -1 || loc.y == -1) {
@@ -36,7 +36,6 @@ bool ascii_render_time(double t, WINDOW *w) {
     wclear(w);
     render_num(t, w, loc.y, &(loc.x));
 
-    wborder(w, 0, 0, 0, 0, 0, 0, 0, 0);
     wrefresh(w);
 
     return true;
