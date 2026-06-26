@@ -4,7 +4,6 @@
 #include "util.h"
 
 bool ascii_render_time(double t, WINDOW *w) {
-    int hours, minutes, seconds;
     int max_y, max_x;
     int width = 0;
     struct Coord loc = {0};
@@ -34,19 +33,7 @@ bool ascii_render_time(double t, WINDOW *w) {
         return false;
     }
 
-    hours = (int)(t / 3600);
-    t = ((int)t % 3600);
-
-    minutes = (int)(t / 60);
-    t = ((int)t % 60);
-
-    seconds = (int)t;
-
-    render_num(hours, w, loc.y, &(loc.x));
-    print_colon(w, loc.y, &(loc.x));
-    render_num(minutes, w, loc.y, &(loc.x));
-    print_colon(w, loc.y, &(loc.x));
-    render_num(seconds, w, loc.y, &(loc.x));
+    render_num(t, w, loc.y, &(loc.x));
 
     wborder(w, 0, 0, 0, 0, 0, 0, 0, 0);
     wrefresh(w);
@@ -110,54 +97,57 @@ static int render_size(double t, WINDOW *w) {
     return width;
 }
 
-static bool render_num(int num, WINDOW *w, int y, int *x) {
-    int width = 0;
-    int digit;
+static bool render_num(double t, WINDOW *w, int y, int *x) {
+    int digit, segment;
 
     // TODO: print error message to error panel
-    if (num > 99) {
-        return false;
-    }
-
-    // Note: This only works for 2 digit numbers!!
-    for (int i = 1; i >= 0; i--) {
-        digit = (int)(num/pow(10,i));
-        
-        switch (digit)
-        {
-            case 0:
-                if (!print_zero(w, y, x)) return false;
-                break;
-            case 1:
-                if (!print_one(w, y, x)) return false;
-                break;
-            case 2:
-                if (!print_two(w, y, x)) return false;
-                break;
-            case 3:
-                if (!print_three(w, y, x)) return false;
-                break;
-            case 4:
-                if (!print_four(w, y, x)) return false;
-                break;
-            case 5:
-                if (!print_five(w, y, x)) return false;
-                break;
-            case 6:
-                if (!print_six(w, y, x)) return false;
-                break;
-            case 7:
-                if (!print_seven(w, y, x)) return false;
-                break;
-            case 8:
-                if (!print_eight(w, y, x)) return false;
-                break;
-            case 9:
-                if (!print_nine(w, y, x)) return false;
-                break;
+    // Start at 2 since 60^2 represents hours
+    for (int s = 2; s >= 0; s--) {
+        if (s < 2) {
+            if (!print_colon(w, y, x)) return false;
         }
 
-        num -= (digit*pow(10,i));
+        segment = (int)(t/pow(60,s));
+        // Start a 1 since 10^1 represents 10s place
+        for (int d = 1; d >= 0; d--) {
+            digit = (int)(segment/pow(10,d));
+        
+            switch (digit)
+            {
+                case 0:
+                    if (!print_zero(w, y, x)) return false;
+                    break;
+                case 1:
+                    if (!print_one(w, y, x)) return false;
+                    break;
+                case 2:
+                    if (!print_two(w, y, x)) return false;
+                    break;
+                case 3:
+                    if (!print_three(w, y, x)) return false;
+                    break;
+                case 4:
+                    if (!print_four(w, y, x)) return false;
+                    break;
+                case 5:
+                    if (!print_five(w, y, x)) return false;
+                    break;
+                case 6:
+                    if (!print_six(w, y, x)) return false;
+                    break;
+                case 7:
+                    if (!print_seven(w, y, x)) return false;
+                    break;
+                case 8:
+                    if (!print_eight(w, y, x)) return false;
+                    break;
+                case 9:
+                    if (!print_nine(w, y, x)) return false;
+                    break;
+            }
+            segment -= digit*pow(10,d);
+        }
+        t -= ((int)(t/pow(60,s)))*pow(60,s);
     }
 
     return true;

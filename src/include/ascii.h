@@ -34,7 +34,7 @@ static bool print_nine(WINDOW *w, int y, int *x);
 static bool print_zero(WINDOW *w, int y, int *x);
 static bool print_colon(WINDOW *w, int y, int *x);
 
-static bool render_num(int num, WINDOW *w, int y, int *x);
+static bool render_num(double t, WINDOW *w, int y, int *x);
 static int render_size(double t, WINDOW *w);
 
 #endif
