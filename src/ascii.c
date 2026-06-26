@@ -33,6 +33,7 @@ bool ascii_render_time(double t, WINDOW *w) {
         return false;
     }
 
+    wclear(w);
     render_num(t, w, loc.y, &(loc.x));
 
     wborder(w, 0, 0, 0, 0, 0, 0, 0, 0);

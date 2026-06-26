@@ -1,4 +1,7 @@
+#include <windows.h>
+
 #include "util.h"
+
 
 struct Coord util_calc_center_origin(WINDOW *w, int width, int height, bool border) {
     int max_y, max_x;

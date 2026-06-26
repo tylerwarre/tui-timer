@@ -1,13 +1,17 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include <windows.h>
 
 #define PDC_WIDE
 #include <curses.h>
 #include <panel.h>
 
 #include "ascii.h"
+#include "clock.h"
+#include "util.h"
 
 int main() {
+    double time;
     initscr();
     cbreak();
     noecho();
@@ -23,6 +27,7 @@ int main() {
     mvwprintw(win1,1,1, "Hello World");
     wrefresh(win1);
     wrefresh(win_clock);
+    clock_timer_init(30);
 
     char c;
     while (1) {
@@ -43,10 +48,13 @@ int main() {
         if(c == 'q') {
             break;
         }
-        else if(c == 'r') {
-            wclear(win_clock);
-            ascii_render_time(5565, win_clock);
+        time = clock_timer_get();
+        ascii_render_time(time, win_clock);
+        if (time == 0) {
+            beep();
+            clock_timer_init(120);
         }
+        Sleep(205);
     }
 
     delwin(win1);
