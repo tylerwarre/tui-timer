@@ -1,0 +1,11 @@
+<toast scenario="reminder">
+    <visual>
+        <binding template="ToastText02">
+            <text id="1"></text>
+            <text id="2"></text>
+        </binding>
+    </visual>
+    <actions>
+        <action content="Dismiss" arguments="dismiss" activationType="foreground" />
+    </actions>
+</toast>
