@@ -20,7 +20,7 @@
 #define ASCII_WIDTH_COLON (6  + ASCII_PADDING)
 
 
-bool ascii_render_time(double t, WINDOW *w, int y, int x);
+bool ascii_render_time(double t, WINDOW *w);
 
 static bool print_one(WINDOW *w, int y, int *x);
 static bool print_two(WINDOW *w, int y, int *x);
@@ -35,5 +35,6 @@ static bool print_zero(WINDOW *w, int y, int *x);
 static bool print_colon(WINDOW *w, int y, int *x);
 
 static bool render_num(int num, WINDOW *w, int y, int *x);
+static int render_size(double t, WINDOW *w);
 
 #endif

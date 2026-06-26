@@ -1,11 +1,13 @@
 #include <math.h>
 
 #include "ascii.h"
+#include "util.h"
 
-bool ascii_render_time(double t, WINDOW *w, int y, int x) {
+bool ascii_render_time(double t, WINDOW *w) {
     int hours, minutes, seconds;
     int max_y, max_x;
     int width = 0;
+    struct Coord loc = {0};
 
     getmaxyx(w, max_y, max_x);
 
@@ -19,6 +21,19 @@ bool ascii_render_time(double t, WINDOW *w, int y, int x) {
         return false;
     }
 
+    // TODO: print error message to error panel
+    // Sanity check best (smallest feasable) case scenario
+    if ((width = render_size(t, w)) < (ASCII_PADDING + (ASCII_WIDTH_ONE*6) + (ASCII_WIDTH_COLON*2))) {
+        return false;
+    }
+
+    loc = util_calc_center_origin(w, width, max_y, true);
+
+    // TODO: print error message to error panel
+    if (loc.x == -1 || loc.y == -1) {
+        return false;
+    }
+
     hours = (int)(t / 3600);
     t = ((int)t % 3600);
 
@@ -27,16 +42,72 @@ bool ascii_render_time(double t, WINDOW *w, int y, int x) {
 
     seconds = (int)t;
 
-    render_num(hours, w, y, &x);
-    print_colon(w,y,&x);
-    render_num(minutes, w, y, &x);
-    print_colon(w,y,&x);
-    render_num(seconds, w, y, &x);
+    render_num(hours, w, loc.y, &(loc.x));
+    print_colon(w, loc.y, &(loc.x));
+    render_num(minutes, w, loc.y, &(loc.x));
+    print_colon(w, loc.y, &(loc.x));
+    render_num(seconds, w, loc.y, &(loc.x));
 
     wborder(w, 0, 0, 0, 0, 0, 0, 0, 0);
     wrefresh(w);
 
     return true;
+}
+
+static int render_size(double t, WINDOW *w) {
+    int digit, segment;
+    // Start with left side padding only
+    int width = ASCII_PADDING;
+
+    // Start at 2 since 60^2 represents hours
+    for (int s = 2; s >= 0; s--) {
+        if (s < 2) {
+            width += ASCII_WIDTH_COLON;
+        }
+
+        segment = (int)(t/pow(60,s));
+        // Start a 1 since 10^1 represents 10s place
+        for (int d = 1; d >= 0; d--) {
+            digit = (int)(segment/pow(10,d));
+
+            switch (digit) {
+                case 0:
+                    width += ASCII_WIDTH_ZERO;
+                    break;
+                case 1:
+                    width += ASCII_WIDTH_ONE;
+                    break;
+                case 2:
+                    width += ASCII_WIDTH_TWO;
+                    break;
+                case 3:
+                    width += ASCII_WIDTH_THREE;
+                    break;
+                case 4:
+                    width += ASCII_WIDTH_FOUR;
+                    break;
+                case 5:
+                    width += ASCII_WIDTH_FIVE;
+                    break;
+                case 6:
+                    width += ASCII_WIDTH_SIX;
+                    break;
+                case 7:
+                    width += ASCII_WIDTH_SEVEN;
+                    break;
+                case 8:
+                    width += ASCII_WIDTH_EIGHT;
+                    break;
+                case 9:
+                    width += ASCII_WIDTH_NINE;
+                    break;
+            }
+            segment -= digit*pow(10,d);
+        }
+        t -= ((int)(t/pow(60,s)))*pow(60,s);
+    }
+
+    return width;
 }
 
 static bool render_num(int num, WINDOW *w, int y, int *x) {
@@ -50,7 +121,7 @@ static bool render_num(int num, WINDOW *w, int y, int *x) {
 
     // Note: This only works for 2 digit numbers!!
     for (int i = 1; i >= 0; i--) {
-        digit = (int)(num/(pow(10,i)));
+        digit = (int)(num/pow(10,i));
         
         switch (digit)
         {

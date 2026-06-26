@@ -45,7 +45,7 @@ int main() {
         }
         else if(c == 'r') {
             wclear(win_clock);
-            ascii_render_time(5565, win_clock, 1, 1);
+            ascii_render_time(5565, win_clock);
         }
     }
 
