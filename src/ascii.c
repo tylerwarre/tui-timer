@@ -1,4 +1,5 @@
 #include <math.h>
+#include <panel.h>
 
 #include "ascii.h"
 #include "util.h"
@@ -35,7 +36,8 @@ bool ascii_render_time(double t, WINDOW *w) {
     wclear(w);
     render_num(t, w, loc.y, &(loc.x));
 
-    wrefresh(w);
+    update_panels();
+    doupdate();
 
     return true;
 }

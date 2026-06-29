@@ -5,45 +5,37 @@
 #define PDC_WIDE
 #include <curses.h>
 #include <panel.h>
+#include <panel.h>
 
 #include "ascii.h"
 #include "clock.h"
 #include "util.h"
+#include "ui.h"
 
 int main() {
-    double time;
-    initscr();
-    cbreak();
-    noecho();
-
-    int x, y;
-    getmaxyx(stdscr, y, x);
-    WINDOW *win1 = newwin(0, 0, 0, 0);
-    WINDOW *win_clock = newwin(10, 100, (y/2)-(8/2), (x/2)-(100/2));
-    keypad(win1, TRUE);
-
-    wborder(win1, 0, 0, 0, 0, 0, 0, 0, 0);
-    wrefresh(win1);
-    wrefresh(win_clock);
-    clock_timer_init(3600);
-
     char c;
+    double time;
+
+    ui_init();
+
     while (1) {
         if (is_termresized()) {
-            resize_term(0,0);
-            getmaxyx(stdscr, y, x);
-            resize_window(win1, y, x);
-
-            wclear(win1);
-            wborder(win1, 0, 0, 0, 0, 0, 0, 0, 0);
-            wrefresh(win1);
+            ui_resize();
         }
 
-        wtimeout(win1, 500);
-        c = wgetch(win1);
+        wtimeout(win_main, 500);
+        c = wgetch(win_main);
 
         if(c == 'q') {
             break;
+        }
+        if(c == 'r') {
+            if (panel_hidden(pan_clock) == OK) {
+                show_panel(pan_clock);
+            }
+            else {
+                hide_panel(pan_clock);
+            }
         }
         time = clock_timer_get();
         ascii_render_time(time, win_clock);
@@ -53,19 +45,14 @@ int main() {
             endwin();
             system("vim C:\\Users\\M83393\\tasking");
             reset_prog_mode();
-            refresh();
-            touchwin(win1);
-            wrefresh(win1);
-            touchwin(win_clock);
-            wrefresh(win_clock);
             clock_timer_init(120);
         }
+        update_panels();
+        doupdate();
         Sleep(205);
     }
 
-    delwin(win_clock);
-    delwin(win1);
-    endwin();
+    ui_cleanup();
 
     return 0;
 }
